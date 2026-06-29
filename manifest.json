@@ -1,0 +1,8 @@
+{
+  "display_name": "Inner Voice Widget",
+  "version": "1.0.0",
+  "js": "index.js",
+  "css": "style.css",
+  "author": "custom",
+  "description": "Renders [VOICE]...[/VOICE] blocks as a beautiful inner voice card"
+}
