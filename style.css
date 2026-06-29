@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap');
+
+.iv-root {
+  font-family: 'Inter', sans-serif;
+  max-width: 400px;
+  width: 100%;
+  margin: 8px auto;
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, rgba(255,255,255,0.13) 0%, rgba(200,210,230,0.07) 50%, rgba(160,180,210,0.05) 100%);
+  backdrop-filter: blur(48px) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter: blur(48px) saturate(180%) brightness(1.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(180,200,230,0.08), 0 24px 64px rgba(0,0,0,0.28), 0 4px 16px rgba(100,130,180,0.1);
+}
+.iv-root::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 12%; right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+.iv-root .iv-head {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.iv-root .iv-head-left { display: flex; align-items: center; gap: 8px; }
+.iv-root .iv-head-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(120,160,220,0.9);
+  box-shadow: 0 0 8px rgba(100,150,255,0.6);
+  animation: iv-blink 2.4s ease-in-out infinite;
+}
+@keyframes iv-blink {
+  0%,100%{ opacity:1; box-shadow: 0 0 8px rgba(100,150,255,0.6); }
+  50%{ opacity:0.3; box-shadow: 0 0 3px rgba(100,150,255,0.2); }
+}
+.iv-root .iv-head-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.iv-root .iv-char-name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: rgba(180,210,255,0.7);
+}
+.iv-root .iv-section {
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+  z-index: 1;
+}
+.iv-root .iv-section:last-child { border-bottom: none; }
+.iv-root .iv-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+}
+.iv-root .iv-sec-head:active { background: rgba(255,255,255,0.05); }
+.iv-root .iv-sec-left { display: flex; align-items: center; gap: 10px; }
+.iv-root .iv-sec-icon {
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.iv-root .iv-sec-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: rgba(255,255,255,0.75);
+}
+.iv-root .iv-chevron {
+  font-size: 13px;
+  color: rgba(255,255,255,0.2);
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+  line-height: 1;
+}
+.iv-root .iv-chevron.open { transform: rotate(90deg); }
+.iv-root .iv-sec-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s cubic-bezier(.22,1,.36,1);
+}
+.iv-root .iv-sec-body.open { max-height: 600px; }
+.iv-root .iv-sec-inner { padding: 0 18px 14px; }
+.iv-root .iv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.iv-root .iv-item:last-child { border-bottom: none; }
+.iv-root .iv-item-bar {
+  width: 2px;
+  border-radius: 1px;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-height: 18px;
+  background: linear-gradient(180deg, rgba(140,180,255,0.7), rgba(100,140,220,0.2));
+}
+.iv-root .iv-item-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.55;
+  filter: blur(5px);
+  transition: filter .4s ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.iv-root .iv-item-text.revealed { filter: blur(0); }
+.iv-root .iv-empty {
+  padding: 6px 0 4px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.18);
+  font-style: italic;
+}
